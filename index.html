@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promos Secretas</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#35106E;color:#fff;font:17px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 20px 48px}
+header{text-align:center}
+header svg{width:176px;height:176px;border-radius:50%;box-shadow:0 0 0 5px #FFC531}
+h1,h2,h3{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;line-height:1.2}
+h1{font-size:34px;margin:20px 0 12px}
+h2{font-size:24px;margin:48px 0 18px;text-align:center}
+h3{font-size:20px}
+.lead{max-width:600px;margin:auto;font-size:19px}
+.aviso{max-width:600px;margin:20px auto 0;padding:14px 16px;border:2px solid #FFC531;border-radius:16px;background:#46188C}
+.grid{display:grid;gap:16px}
+ol.grid{list-style:none;padding:0;counter-reset:p}
+ol.grid li{counter-increment:p;background:#46188C;border-radius:18px;padding:18px}
+ol.grid li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#FFC531;color:#35106E;font-weight:900;margin-bottom:10px}
+ol.grid strong{display:block}
+.card{background:#fff;color:#35106E;border-radius:22px;padding:22px 20px;border-top:12px solid var(--c);display:flex;flex-direction:column;gap:14px}
+.card p{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;border:3px solid var(--c);color:#35106E}
+.btn.p{background:var(--c)}
+.btn:hover{filter:brightness(.93)}
+.btn:focus-visible{outline:3px solid #35106E;outline-offset:2px}
+.breve{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;border:3px dashed var(--c);font-weight:700}
+footer{margin-top:48px;display:grid;gap:16px}
+footer section{background:#2A0C58;border-radius:18px;padding:18px;font-size:15px}
+footer h2{font-size:17px;margin:0 0 8px;text-align:left;color:#FFC531}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}footer{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="Logo Promos Secretas">
+      <rect width="1080" height="1080" fill="#35106E"/>
+      <circle cx="540" cy="440" r="300" fill="#46188C"/>
+      <g transform="translate(540 440) rotate(-25) scale(0.85) translate(-540 -445)">
+        <path d="M540 165 L750 340 V675 Q750 720 705 720 H375 Q330 720 330 675 V340 Z" fill="#FFC531" stroke="#FFC531" stroke-width="24" stroke-linejoin="round"/>
+        <circle cx="540" cy="290" r="38" fill="#35106E"/>
+        <path d="M540 290 C500 190 520 110 610 100 C690 92 720 150 690 200" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+        <path d="M498 511 A88 88 0 1 1 582 511 L615 650 H465 Z" fill="#35106E"/>
+      </g>
+      <text x="540" y="810" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Arial,Helvetica,sans-serif" font-weight="900" font-size="60" fill="#FFFFFF" textLength="540" lengthAdjust="spacingAndGlyphs">PROMOS SECRETAS</text>
+    </svg>
+    <h1>Promos Secretas</h1>
+    <p class="lead">Um projeto que reúne ofertas de lojas online em canais separados por tema, para você acompanhar só o que te interessa.</p>
+    <p class="aviso">Estamos começando: os canais acabaram de abrir e a publicação automática de ofertas ainda não está ligada.</p>
+  </header>
+
+  <h2>Como funciona</h2>
+  <ol class="grid">
+    <li><strong>Escolha o tema.</strong> Itens gerais ou o seu esporte.</li>
+    <li><strong>Entre no canal.</strong> Siga pelo Telegram ou acompanhe pelo Instagram.</li>
+    <li><strong>Compre na loja.</strong> Quando publicarmos uma oferta, o link leva ao site da loja, e é lá que a compra acontece.</li>
+  </ol>
+
+  <h2>Grupos</h2>
+  <div class="grid">
+    <article class="card" style="--c:#FFC531">
+      <h3>Promos Secretas</h3>
+      <p>Ofertas de itens gerais.</p>
+      <a class="btn p" href="https://t.me/ipromossecretas" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" href="https://instagram.com/promocoes.secretasoficial" target="_blank" rel="noopener">Instagram</a>
+    </article>
+    <article class="card" style="--c:#FF6B4A">
+      <h3>Promos Secretas - Beach Tennis</h3>
+      <p>Raquetes, bolsas, roupas e acessórios de beach tennis.</p>
+      <a class="btn p" href="https://t.me/ipromossecretasbt" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" href="https://instagram.com/promocoes.secretasbt" target="_blank" rel="noopener">Instagram</a>
+    </article>
+    <article class="card" style="--c:#2ED3E6">
+      <h3>Promos Secretas - Triathlon</h3>
+      <p>Itens de natação, ciclismo e corrida.</p>
+      <div class="breve">Em breve.</div>
+    </article>
+  </div>
+
+  <footer>
+    <section>
+      <h2>Links de afiliado</h2>
+      <p>Publicidade: os links de ofertas do Promos Secretas podem ser links de afiliado. Se você comprar por eles, podemos receber uma comissão da loja.</p>
+    </section>
+    <section>
+      <h2>Importante</h2>
+      <p>O Promos Secretas é independente. Não somos o Mercado Livre nem a Amazon e não vendemos produtos. Preço, estoque, pagamento, entrega e trocas são os da loja. Confira tudo no site dela antes de comprar.</p>
+    </section>
+  </footer>
+</main>
+</body>
+</html>
