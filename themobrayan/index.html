@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themobrayan Thinks</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#111014;color:#f4f1ea;font:17px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:620px;margin:auto;padding:28px 18px 60px}
+h1{font-size:36px;line-height:1.1;margin-bottom:10px}
+h2{font-size:21px;margin:30px 0 10px}
+h3{font-size:16px;margin-bottom:4px;color:#d7ff3f}
+p.sub{color:#b9b4ab}
+.box{background:#1c1a21;border-radius:18px;padding:18px;margin-top:16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,textarea{width:100%;background:#111014;color:inherit;border:1px solid #3a3742;border-radius:12px;padding:12px;font:inherit}
+button{width:100%;min-height:52px;border:0;border-radius:999px;background:#d7ff3f;color:#111014;font:700 17px system-ui,sans-serif;margin-top:14px;cursor:pointer}
+button.sec{background:none;border:2px solid #d7ff3f;color:#d7ff3f}
+button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 4px;border-bottom:1px solid #2d2a34;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.veredito{font-size:23px;font-weight:700;line-height:1.3}
+.barra{display:flex;gap:8px;align-items:center;font-size:13px}
+.barra i{display:block;height:10px;border-radius:5px;background:#d7ff3f}
+.nota{font-size:14px;color:#b9b4ab;margin-top:8px}
+#erro{color:#ff8a7a;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Themobrayan Thinks</h1>
+  <p class="sub">Manda a conversa. Eu digo quem está mais a fim, o que mudou e o que fazer hoje.</p>
+
+  <div class="box">
+    <label for="arq">Conversa exportada do WhatsApp (.txt ou .zip, sem mídia)</label>
+    <input id="arq" type="file" accept=".txt,.zip">
+    <label for="colado">ou cole o texto exportado</label>
+    <textarea id="colado" rows="4" placeholder="12/03/2026 21:14 - Ana: oi, sumido"></textarea>
+    <label for="prints">ou prints (até 8, só na análise com IA)</label>
+    <input id="prints" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+    <button id="ler">Ler conversa</button>
+    <p id="erro" role="alert"></p>
+    <p class="nota">O arquivo é lido no seu aparelho. Só sai daqui se você pedir o veredito com IA.</p>
+  </div>
+
+  <section id="res" hidden>
+    <div class="box"><h3>Prévia grátis</h3><p class="veredito" id="prev"></p></div>
+    <div class="box" style="overflow-x:auto"><table id="tab"></table></div>
+    <div class="box"><h3>Mensagens por mês</h3><div id="meses"></div></div>
+  </section>
+
+  <section id="ia" hidden>
+    <h2>Veredito completo</h2>
+    <div class="box">
+      <label for="euSou">Quem é você na conversa? (nome como aparece)</label>
+      <input id="euSou">
+      <label for="perg">O que você quer saber?</label>
+      <input id="perg" maxlength="500" placeholder="Ainda tem interesse ou tá me enrolando?">
+      <label for="cod">Código de acesso</label>
+      <input id="cod" type="password" autocomplete="off">
+      <label><input type="checkbox" id="ok" style="width:auto"> Tenho direito de analisar essa conversa e aceito enviar o texto (ou os prints) para uma IA</label>
+      <button id="analisar">O que o Themobrayan acha?</button>
+      <button id="copiar" class="sec">Sem servidor: copiar pedido para colar numa IA</button>
+      <p class="nota" id="aviso">No texto, nomes viram "Pessoa A/B" e telefones, e-mails, CPFs e links são removidos. Prints vão como estão: cubra o que não quiser enviar.</p>
+    </div>
+  </section>
+  <div id="rel" aria-live="polite"></div>
+</main>
+<script src="config.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
