@@ -14,7 +14,7 @@ h3{font-size:16px;margin-bottom:4px;color:#d7ff3f}
 p.sub{color:#b9b4ab}
 .box{background:#1c1a21;border-radius:18px;padding:18px;margin-top:16px}
 label{display:block;font-weight:600;margin:12px 0 6px}
-input,textarea{width:100%;background:#111014;color:inherit;border:1px solid #3a3742;border-radius:12px;padding:12px;font:inherit}
+input,textarea,select{width:100%;background:#111014;color:inherit;border:1px solid #3a3742;border-radius:12px;padding:12px;font:inherit}
 button{width:100%;min-height:52px;border:0;border-radius:999px;background:#d7ff3f;color:#111014;font:700 17px system-ui,sans-serif;margin-top:14px;cursor:pointer}
 button.sec{background:none;border:2px solid #d7ff3f;color:#d7ff3f}
 button:disabled{opacity:.5}
@@ -35,8 +35,10 @@ td:first-child,th:first-child{text-align:left}
   <p class="sub">Manda a conversa. Eu digo quem está mais a fim, o que mudou e o que fazer hoje.</p>
 
   <div class="box">
-    <label for="arq">Conversa exportada do WhatsApp (.txt ou .zip, sem mídia)</label>
-    <input id="arq" type="file" accept=".txt,.zip">
+    <label for="tipo">Que conversa é essa?</label>
+    <select id="tipo"><option>Amor</option><option>Ex</option><option>Grupo de amigos</option><option>Amizade</option><option>Família</option><option>Trabalho</option><option>Outra</option></select>
+    <label for="arq">Conversa exportada: WhatsApp (.txt/.zip), Telegram ou Instagram (.json)</label>
+    <input id="arq" type="file" accept=".txt,.zip,.json">
     <label for="colado">ou cole o texto exportado</label>
     <textarea id="colado" rows="4" placeholder="12/03/2026 21:14 - Ana: oi, sumido"></textarea>
     <label for="prints">ou prints (até 8, só na análise com IA)</label>
@@ -59,6 +61,8 @@ td:first-child,th:first-child{text-align:left}
       <input id="euSou">
       <label for="perg">O que você quer saber?</label>
       <input id="perg" maxlength="500" placeholder="Ainda tem interesse ou tá me enrolando?">
+      <label for="extra">O que a conversa não mostra? (opcional)</label>
+      <textarea id="extra" rows="2" maxlength="1000" placeholder="A gente se viu sábado e foi ótimo."></textarea>
       <label for="cod">Código de acesso</label>
       <input id="cod" type="password" autocomplete="off">
       <label><input type="checkbox" id="ok" style="width:auto"> Tenho direito de analisar essa conversa e aceito enviar o texto (ou os prints) para uma IA</label>

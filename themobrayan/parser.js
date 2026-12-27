@@ -1,7 +1,18 @@
 // Leitura do export do WhatsApp e números da conversa. Roda 100% no navegador.
 const LINHA = /^\u200e?\[?(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp]\.?\s?[Mm]\.?)?\]?\s*(?:-\s)?(.*)$/;
 
+// Telegram (result.json) e Instagram/Messenger (message_1.json)
+function lerJson(d) {
+  const latin = s => { try { return decodeURIComponent(escape(s)); } catch { return s; } }; // a Meta exporta acentos quebrados
+  return (d.messages || []).map(m => m.sender_name
+    ? { autor: latin(m.sender_name), texto: latin(m.content || '<mídia>'), data: new Date(m.timestamp_ms) }
+    : m.type === 'message' && m.from
+      ? { autor: m.from, texto: [].concat(m.text).map(t => t.text ?? t).join('') || '<mídia>', data: new Date(m.date) }
+      : null).filter(Boolean).sort((a, b) => a.data - b.data);
+}
+
 function lerConversa(texto) {
+  if (texto.trimStart().startsWith('{')) { try { return lerJson(JSON.parse(texto)); } catch { return []; } }
   const brutas = [];
   let atual = null;
   for (const linha of texto.replace(/\r/g, '').replace(/[\u200e\u200f]/g, '').split('\n')) {
@@ -79,7 +90,7 @@ function anonimizar(msgs, nomes) {
 }
 
 // Fica com as mensagens mais recentes que cabem no limite e informa quantas entraram.
-function recorte(linhas, limite = 150000) {
+function recorte(linhas, limite = 600000) {
   let total = 0, i = linhas.length;
   while (i > 0 && total + linhas[i - 1].length + 1 <= limite) total += linhas[--i].length + 1;
   return { texto: linhas.slice(i).join('\n'), usadas: linhas.length - i, total: linhas.length };
