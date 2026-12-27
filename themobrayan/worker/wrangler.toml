@@ -1,0 +1,7 @@
+name = "themobrayan"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ORIGEM = "https://ipromossecretas.github.io"
+MODELO = "claude-opus-5-6"
